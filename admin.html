@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hirend — Admin Portal</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="stylesheet" href="admin.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+</head>
+<body>
+
+<!-- ============================================================
+     LOGIN SCREEN
+============================================================ -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-card">
+    <div class="login-logo">Hirend</div>
+    <div class="login-subtitle">ADMIN PORTAL</div>
+    <div class="login-icon">🔐</div>
+    <h2>Welcome Back</h2>
+    <p>Enter your admin credentials to access the submissions dashboard.</p>
+
+    <div class="login-error" id="loginError">
+      ⚠️ Incorrect username or password. Please try again.
+    </div>
+
+    <form id="loginForm" onsubmit="doLogin(event)">
+      <div class="login-field">
+        <label for="admin-username">Username</label>
+        <input type="text" id="admin-username" name="username" placeholder="Enter admin username" autocomplete="username" required />
+      </div>
+      <div class="login-field">
+        <label for="admin-password">Password</label>
+        <input type="password" id="admin-password" name="password" placeholder="Enter admin password" autocomplete="current-password" required />
+      </div>
+      <button type="submit" class="btn-login">🔓 Access Dashboard</button>
+    </form>
+
+    <p style="margin-top: 20px; font-size: 0.75rem; color: var(--text-muted);">
+      🔒 This portal is restricted to authorized Hirend administrators only.
+    </p>
+  </div>
+</div>
+
+<!-- ============================================================
+     ADMIN DASHBOARD
+============================================================ -->
+<div class="admin-dashboard" id="adminDashboard">
+
+  <!-- Header -->
+  <header class="admin-header">
+    <div class="admin-logo">
+      <span class="admin-logo-text">Hirend</span>
+      <span class="admin-logo-badge">Admin</span>
+    </div>
+    <div class="admin-header-right">
+      <a href="index.html" class="btn-back">← Back to Site</a>
+      <button class="btn-logout" onclick="doLogout()">🚪 Logout</button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="admin-main">
+
+    <!-- Stats Row -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-icon">👤</div>
+        <div class="stat-info">
+          <div class="stat-num" id="stat-seekers">0</div>
+          <div class="stat-label">Job Seekers</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">🏢</div>
+        <div class="stat-info">
+          <div class="stat-num" id="stat-companies">0</div>
+          <div class="stat-label">Companies</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">📊</div>
+        <div class="stat-info">
+          <div class="stat-num" id="stat-total">0</div>
+          <div class="stat-label">Total Submissions</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon">📅</div>
+        <div class="stat-info">
+          <div class="stat-num" id="stat-today">0</div>
+          <div class="stat-label">Today's Submissions</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section Tabs -->
+    <div class="admin-tabs">
+      <button class="admin-tab active" id="atab-seekers" onclick="switchAdminTab('seekers')">
+        👤 Job Seekers
+      </button>
+      <button class="admin-tab" id="atab-companies" onclick="switchAdminTab('companies')">
+        🏢 Companies
+      </button>
+    </div>
+
+    <!-- Job Seekers Table -->
+    <div class="table-section active" id="asection-seekers">
+      <div class="table-toolbar">
+        <h3>📋 Job Seeker Submissions</h3>
+        <div class="table-actions">
+          <button class="btn-action" onclick="exportCSV('seekers')">⬇️ Export CSV</button>
+          <button class="btn-action danger" onclick="clearData('seekers')">🗑️ Clear All</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="seekers-table">
+          <thead>
+            <tr>
+              <th class="row-num">#</th>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Location</th>
+              <th>Experience</th>
+              <th>Expected Salary</th>
+              <th>Job Types</th>
+              <th>Bio / Skills</th>
+              <th>Submitted</th>
+            </tr>
+          </thead>
+          <tbody id="seekers-body">
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Companies Table -->
+    <div class="table-section" id="asection-companies">
+      <div class="table-toolbar">
+        <h3>📋 Company Submissions</h3>
+        <div class="table-actions">
+          <button class="btn-action" onclick="exportCSV('companies')">⬇️ Export CSV</button>
+          <button class="btn-action danger" onclick="clearData('companies')">🗑️ Clear All</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="companies-table">
+          <thead>
+            <tr>
+              <th class="row-num">#</th>
+              <th>Company Name</th>
+              <th>Industry</th>
+              <th>Email</th>
+              <th>Phone</th>
+              <th>Location</th>
+              <th>Job Vacancies</th>
+              <th>Salary Offered</th>
+              <th>Job Types</th>
+              <th>Description</th>
+              <th>Submitted</th>
+            </tr>
+          </thead>
+          <tbody id="companies-body">
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>

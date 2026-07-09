@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hirend — Smarter, Faster Hiring</title>
+  <meta name="description" content="Hirend connects talented job seekers with top companies. Stop searching — start getting hired. Part-time, full-time, freelance and everything in between." />
+  <meta name="keywords" content="jobs, hiring, job seekers, companies, part-time, full-time, freelance, remote work, Hirend" />
+  <meta property="og:title" content="Hirend — Smarter, Faster Hiring" />
+  <meta property="og:description" content="Your next opportunity is already waiting. Tell us who you are and what you want — we'll handle the rest." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <a href="#hero" class="nav-logo"><img src="logo.jpg" alt="Hirend Logo" class="nav-logo-img" />Hirend</a>
+  <div class="mobile-menu-btn" onclick="document.querySelector('.nav-links').classList.toggle('active')">☰</div>
+  <div class="nav-links">
+    <div class="nav-dropdown">
+      <a href="#" class="nav-link" id="nav-about">About</a>
+      <div class="nav-dropdown-menu">
+        <h4>About Hirend</h4>
+        <p>Hirend is a modern hiring platform built to eliminate the friction between talent and opportunity. We connect job seekers — part-time, full-time, freelancers — with companies of every size and industry. Our smart matching engine surfaces the right fit, fast. Whether you're looking for your first job or scaling your team, Hirend makes it effortless.</p>
+      </div>
+    </div>
+    <a href="tel:+919544356509" class="nav-link" id="nav-contact">Contact: +91 95443 56509</a>
+    <a href="https://www.instagram.com/hirend._?igsh=MThoNXVzdGlhMGR2cw==" target="_blank" rel="noopener noreferrer" class="nav-link nav-instagram-btn" id="nav-instagram" title="Follow Hirend on Instagram">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block">
+        <defs><linearGradient id="ig-grad" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#f09433"/><stop offset="25%" stop-color="#e6683c"/><stop offset="50%" stop-color="#dc2743"/><stop offset="75%" stop-color="#cc2366"/><stop offset="100%" stop-color="#bc1888"/></linearGradient></defs>
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5" stroke="url(#ig-grad)" stroke-width="2" fill="none"/>
+        <circle cx="12" cy="12" r="4" stroke="url(#ig-grad)" stroke-width="2" fill="none"/>
+        <circle cx="17.5" cy="6.5" r="1.2" fill="url(#ig-grad)"/>
+      </svg>
+      <span>Instagram</span>
+    </a>
+    <a href="#" class="nav-link nav-company-login" onclick="openCompanyLogin(); return false;">🏢 <span>Company Login</span></a>
+    <a href="admin.html" class="nav-link nav-admin-btn" id="nav-admin">🔒 <span>Admin Portal</span></a>
+  </div>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">✦ For Job Seekers &amp; Companies</div>
+    <h1 class="hero-title">Stop searching.<br /><span class="gradient-text">Start getting hired.</span></h1>
+    <p class="hero-subtitle">Your next opportunity is already waiting. Tell us who you are and what you want — we'll handle the rest. Hirend bridges the gap between exceptional talent and forward-thinking companies with precision, speed, and zero hassle.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="hero-stat-num">10K+</div><div class="hero-stat-label">Opportunities</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">5K+</div><div class="hero-stat-label">Companies</div></div>
+      <div class="hero-stat"><div class="hero-stat-num">98%</div><div class="hero-stat-label">Match Rate</div></div>
+    </div>
+    <div class="hero-cta">
+      <a href="#forms" class="btn-primary">🚀 Get Started Free</a>
+      <a href="#why" class="btn-secondary">Learn More →</a>
+    </div>
+  </div>
+</section>
+
+<!-- FORMS -->
+<section id="forms">
+  <div class="section-container">
+    <div class="forms-header fade-up">
+      <div class="section-eyebrow">✦ Join Hirend</div>
+      <h2 class="section-title">Ready to make your<br /><span class="gradient-text">next move?</span></h2>
+      <p class="section-subtitle">Whether you're seeking your dream role or building your dream team, fill in the details below and let Hirend do the heavy lifting.</p>
+    </div>
+    <div class="form-tabs fade-up">
+      <button class="form-tab active" id="tab-seeker" onclick="switchTab('seeker')"><span class="form-tab-icon">👤</span> I'm a Job Seeker</button>
+      <button class="form-tab" id="tab-company" onclick="switchTab('company')"><span class="form-tab-icon">🏢</span> I'm a Company</button>
+    </div>
+    <div class="form-panels">
+
+      <!-- JOB SEEKER -->
+      <div class="form-panel active" id="panel-seeker">
+        <div class="form-card">
+          <div class="form-card-header">
+            <h2>👤 I'm a <span class="gradient-text">Job Seeker</span></h2>
+            <p>Fill in your details below and get matched with the best opportunities suited to your skills and preferences.</p>
+          </div>
+          <form id="seekerForm" novalidate>
+            <div class="form-grid">
+              <div class="form-group full-width">
+                <label class="form-label" for="s-name">Name <span class="required">*</span></label>
+                <input type="text" id="s-name" name="name" class="form-input" placeholder="e.g. Rahul Kumar" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="s-email">Email Address <span class="required">*</span></label>
+                <input type="email" id="s-email" name="email" class="form-input" placeholder="rahul@example.com" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="s-phone">Phone Number <span class="required">*</span></label>
+                <input type="tel" id="s-phone" name="phone" class="form-input" placeholder="+91 98765 43210" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="s-location">City / Location <span class="required">*</span></label>
+                <input type="text" id="s-location" name="location" class="form-input" placeholder="e.g. Mumbai, India" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="s-experience">Years of Experience <span class="required">*</span></label>
+                <input type="text" id="s-experience" name="experience" class="form-input" placeholder="e.g. 3 years" required />
+              </div>
+              <div class="form-group full-width">
+                <label class="form-label" for="s-salary">Expected Salary <span class="required">*</span></label>
+                <input type="text" id="s-salary" name="salary" class="form-input" placeholder="e.g. ₹25,000 / month" required />
+              </div>
+              <div class="form-group full-width">
+                <label class="form-label">Job Types You're Open To <span class="required">*</span>
+                  <span style="font-size:0.75rem;font-weight:400;color:var(--text-muted);margin-left:6px;">Select all that apply</span>
+                </label>
+                <div class="checkbox-grid" id="s-jobtypes">
+                  <label class="checkbox-item"><input type="checkbox" name="jobtypes" value="Part-Time" /><span class="checkbox-box"></span>Part-Time</label>
+                  <label class="checkbox-item"><input type="checkbox" name="jobtypes" value="Full-Time" /><span class="checkbox-box"></span>Full-Time</label>
+                  <label class="checkbox-item"><input type="checkbox" name="jobtypes" value="Remote Work" /><span class="checkbox-box"></span>Remote Work</label>
+                  <label class="checkbox-item"><input type="checkbox" name="jobtypes" value="Internship" /><span class="checkbox-box"></span>Internship</label>
+                </div>
+              </div>
+              <div class="form-group full-width">
+                <label class="form-label" for="s-bio">Brief Bio / Skills <span class="required">*</span></label>
+                <textarea id="s-bio" name="bio" class="form-textarea" placeholder="Tell companies a bit about yourself and your key skills..." required></textarea>
+                <span class="form-hint">Tell companies a bit about yourself and your key skills — keep it concise and compelling.</span>
+              </div>
+            </div>
+            <div class="form-submit-wrap">
+              <button type="submit" class="btn-submit">🚀 Submit Application</button>
+              <span class="form-privacy-note">🔒 Your data is private and secure. We never share your info without consent.</span>
+            </div>
+            <div class="success-message" id="seeker-success">
+              <div class="success-icon">✅</div>
+              <h3>You're on the list!</h3>
+              <p>Your profile has been submitted successfully. We'll match you with opportunities that fit your preferences.</p>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- COMPANY -->
+      <div class="form-panel" id="panel-company">
+        <div class="form-card">
+          <div class="form-card-header">
+            <h2>🏢 I'm a <span class="gradient-text">Company</span></h2>
+            <p>Register your company and gain instant access to a curated pool of talented, pre-screened candidates ready to contribute from day one.</p>
+          </div>
+          <form id="companyForm" novalidate>
+            <div class="form-grid">
+              <div class="form-group">
+                <label class="form-label" for="c-name">Company Name <span class="required">*</span></label>
+                <input type="text" id="c-name" name="company_name" class="form-input" placeholder="e.g. Acme Corporation" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="c-password">Password <span class="required">*</span></label>
+                <input type="password" id="c-password" name="password" class="form-input" placeholder="Create a password for your account" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="c-industry">Industry <span class="required">*</span></label>
+                <input type="text" id="c-industry" name="industry" class="form-input" placeholder="e.g. Technology, Healthcare" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="c-email">Company Email <span class="required">*</span></label>
+                <input type="email" id="c-email" name="company_email" class="form-input" placeholder="hr@yourcompany.com" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="c-phone">Phone Number <span class="required">*</span></label>
+                <input type="tel" id="c-phone" name="company_phone" class="form-input" placeholder="+91 98765 43210" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="c-location">Company Location <span class="required">*</span></label>
+                <input type="text" id="c-location" name="company_location" class="form-input" placeholder="e.g. Bangalore, India" required />
+              </div>
+              <div class="form-group full-width">
+                <label class="form-label">Job Vacancies <span class="required">*</span></label>
+                <div id="c-vacancies-list">
+                  <div class="vacancy-row" style="display:flex; gap:10px; margin-bottom:10px;">
+                    <input type="text" class="form-input vacancy-role" placeholder="e.g. Software Engineer" required style="flex:2;" />
+                    <input type="number" class="form-input vacancy-count" placeholder="No. of Vacancies" required style="flex:1;" />
+                  </div>
+                </div>
+                <button type="button" onclick="addVacancyRow()" style="background:transparent; border:1px dashed rgba(255,255,255,0.2); color:var(--text-secondary); padding:10px; border-radius:var(--radius-sm); cursor:pointer; width:100%; font-size:0.85rem; transition:background 0.2s;">+ Add another role</button>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="c-salary">Salary You Offer <span class="required">*</span></label>
+                <input type="text" id="c-salary" name="salary_offer" class="form-input" placeholder="e.g. ₹30,000 / month" required />
+              </div>
+              <div class="form-group full-width">
+                <label class="form-label">Job Type <span class="required">*</span>
+                  <span style="font-size:0.75rem;font-weight:400;color:var(--text-muted);margin-left:6px;">Select all that apply</span>
+                </label>
+                <div class="checkbox-grid" id="c-roletypes">
+                  <label class="checkbox-item"><input type="checkbox" name="role_types" value="Full Time" /><span class="checkbox-box"></span>Full Time</label>
+                  <label class="checkbox-item"><input type="checkbox" name="role_types" value="Part Time" /><span class="checkbox-box"></span>Part Time</label>
+                  <label class="checkbox-item"><input type="checkbox" name="role_types" value="Morning Shift" /><span class="checkbox-box"></span>Morning Shift</label>
+                  <label class="checkbox-item"><input type="checkbox" name="role_types" value="Evening Shift" /><span class="checkbox-box"></span>Evening Shift</label>
+                  <label class="checkbox-item"><input type="checkbox" name="role_types" value="Night Shift" /><span class="checkbox-box"></span>Night Shift</label>
+                  <label class="checkbox-item"><input type="checkbox" name="role_types" value="9 to 5" /><span class="checkbox-box"></span>9 to 5</label>
+                </div>
+              </div>
+              <div class="form-group full-width">
+                <label class="form-label" for="c-description">Company Description <span class="required">*</span></label>
+                <textarea id="c-description" name="description" class="form-textarea" placeholder="Tell job seekers what your company does and what makes it a great place to work..." required></textarea>
+                <span class="form-hint">Tell job seekers what your company does and what makes it a great place to work.</span>
+              </div>
+            </div>
+            <div class="form-submit-wrap">
+              <button type="submit" class="btn-submit">🏢 Register Company</button>
+              <span class="form-privacy-note">🔒 Company data is confidential and only shared with matched candidates.</span>
+            </div>
+            <div class="success-message" id="company-success">
+              <div class="success-icon">✅</div>
+              <h3>Company Registered!</h3>
+              <p>Your company profile is live. You can log back in anytime using your company name and password to view or edit your details.</p>
+            </div>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- COMPANY LOGIN MODAL -->
+<div class="modal-overlay" id="companyLoginModal">
+  <div class="modal-card">
+    <button class="modal-close" onclick="closeCompanyLogin()">✕</button>
+    <div class="modal-logo">Hirend</div>
+    <div class="modal-subtitle">Company Login</div>
+    <p>Enter your company name and password to access your dashboard.</p>
+    <div class="modal-error" id="cl-error">⚠️ Incorrect company name or password. Please try again.</div>
+    <form onsubmit="doCompanyLogin(event)">
+      <div class="modal-field">
+        <label for="cl-name">Company Name</label>
+        <input type="text" id="cl-name" placeholder="Enter your company name" required />
+      </div>
+      <div class="modal-field">
+        <label for="cl-password">Password</label>
+        <input type="password" id="cl-password" placeholder="Enter your password" required />
+      </div>
+      <button type="submit" class="btn-modal">🔓 Access Dashboard</button>
+    </form>
+    <p class="modal-note">Don't have an account? <a href="#forms" onclick="switchTab('company'); closeCompanyLogin();" style="color:#a78bfa;font-weight:600;">Register above</a></p>
+  </div>
+</div>
+
+<!-- COMPANY DASHBOARD MODAL -->
+<div class="modal-overlay" id="companyDashboard">
+  <div class="modal-card" style="max-width:680px;">
+    <button class="modal-close" onclick="closeCompanyDashboard()">✕</button>
+    <div class="cd-header">
+      <h2>🏢 <span id="cd-company-name"></span></h2>
+      <span class="cd-status">✅ Active</span>
+    </div>
+    <div id="cd-content"></div>
+    <div class="cd-actions">
+      <button class="btn-cd btn-cd-edit" id="cd-edit-btn" onclick="enableEditMode()">✏️ Edit Details</button>
+      <button class="btn-cd btn-cd-save" id="cd-save-btn" onclick="saveCompanyEdits()" style="display:none;">💾 Save Changes</button>
+      <button class="btn-cd btn-cd-logout" onclick="companyLogout()">🚪 Logout</button>
+    </div>
+  </div>
+</div>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-container">
+    <div class="process-header">
+      <div class="section-eyebrow fade-up">✦ How It Works</div>
+      <h2 class="section-title fade-up">Simple steps.<br /><span class="gradient-text">Big results.</span></h2>
+      <p class="section-subtitle fade-up">From registration to hired — our streamlined process makes connecting talent with opportunity effortless.</p>
+    </div>
+    <div class="process-steps">
+      <div class="process-step fade-up fade-up-delay-1"><div class="step-circle">📝<span class="step-number">01</span></div><h3>Register</h3><p>Sign up as a job seeker or a company. Quick and free to get started.</p></div>
+      <div class="process-step fade-up fade-up-delay-2"><div class="step-circle">🎯<span class="step-number">02</span></div><h3>Set Preferences</h3><p>Tell us what you're looking for — job type, hours, skills, and industry.</p></div>
+      <div class="process-step fade-up fade-up-delay-3"><div class="step-circle">🔍<span class="step-number">03</span></div><h3>Get Matched</h3><p>We connect the right people with the right roles, automatically.</p></div>
+      <div class="process-step fade-up fade-up-delay-4"><div class="step-circle">🤝<span class="step-number">04</span></div><h3>Connect &amp; Hire</h3><p>Interview, agree on terms, and get to work. It's that straightforward.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY HIREND -->
+<section id="why" class="section">
+  <div class="section-container">
+    <div class="why-header">
+      <div class="section-eyebrow fade-up">✦ Why Hirend</div>
+      <h2 class="section-title fade-up">Built for both<br /><span class="gradient-text">sides of hiring.</span></h2>
+      <p class="section-subtitle fade-up">Tools that help companies find great people, and people find great opportunities.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card fade-up fade-up-delay-1"><div class="why-card-content"><span class="why-icon">🏢</span><h3>Company Dashboard</h3><p>Post jobs, review applicants, manage interviews, and track your hiring pipeline all in one place.</p></div></div>
+      <div class="why-card fade-up fade-up-delay-2"><div class="why-card-content"><span class="why-icon">👤</span><h3>Smart Profiles</h3><p>Job seekers build rich profiles showing skills, availability, and work preferences to stand out.</p></div></div>
+      <div class="why-card fade-up fade-up-delay-3"><div class="why-card-content"><span class="why-icon">⚡</span><h3>Instant Matching</h3><p>Our algorithm surfaces the best matches for both companies and candidates based on fit.</p></div></div>
+      <div class="why-card fade-up fade-up-delay-1"><div class="why-card-content"><span class="why-icon">📅</span><h3>Flexible Scheduling</h3><p>Set your availability or job hours clearly — perfect for part-time and shift-based roles.</p></div></div>
+      <div class="why-card fade-up fade-up-delay-2"><div class="why-card-content"><span class="why-icon">💬</span><h3>Direct Messaging</h3><p>Communicate directly with candidates or employers without ever leaving the platform.</p></div></div>
+      <div class="why-card fade-up fade-up-delay-3"><div class="why-card-content"><span class="why-icon">✅</span><h3>Verified Listings</h3><p>All companies and job listings are reviewed so you always engage with real opportunities.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer" id="contact-section">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#hero" class="nav-logo"><img src="logo.jpg" alt="Hirend Logo" class="nav-logo-img" />Hirend</a>
+      <p>Connecting people and companies for smarter, faster hiring. Part-time, full-time, and everything in between.</p>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/hirend._?igsh=MThoNXVzdGlhMGR2cw==" target="_blank" rel="noopener noreferrer" class="social-btn" title="Instagram">📸</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>For Job Seekers</h4>
+      <ul>
+        <li><a href="#forms" onclick="switchTab('seeker')">Browse Jobs</a></li>
+        <li><a href="#forms" onclick="switchTab('seeker')">Create Profile</a></li>
+        <li><a href="#process">How It Works</a></li>
+        <li><a href="#why">Why Hirend</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>For Companies</h4>
+      <ul>
+        <li><a href="#forms" onclick="switchTab('company')">Post a Job</a></li>
+        <li><a href="#forms" onclick="switchTab('company')">Register Company</a></li>
+        <li><a href="#" onclick="openCompanyLogin(); return false;">Company Login</a></li>
+        <li><a href="#why">Find Talent</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#" onclick="scrollToTop()">About</a></li>
+        <li><a href="https://www.instagram.com/hirend._?igsh=MThoNXVzdGlhMGR2cw==" target="_blank" rel="noopener noreferrer">Contact</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Hirend. All rights reserved. Built with ❤️ for job seekers and companies worldwide.</p>
+    <div class="footer-bottom-links">
+      <a href="#">Privacy</a>
+      <a href="#">Terms</a>
+      <a href="https://www.instagram.com/hirend._?igsh=MThoNXVzdGlhMGR2cw==" target="_blank" rel="noopener noreferrer">Instagram</a>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
