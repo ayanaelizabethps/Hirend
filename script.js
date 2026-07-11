@@ -244,19 +244,21 @@ function openCompanyDashboard(companyName) {
 
   document.getElementById('cd-company-name').textContent = account.companyName;
   const content = document.getElementById('cd-content');
-  content.innerHTML = DASHBOARD_FIELDS.map(f => {
-    let valHTML = '';
-    if (f.isVacancies) {
-      const vacList = account.data.vacancies || [];
-      valHTML = vacList.map(v => `• ${escHTML(v.role)} (${escHTML(v.count)} vacancies)`).join('<br/>') || '—';
-    } else {
-      valHTML = escHTML(account.data[f.key] || '—');
-    }
-    return `<div class="cd-field" data-key="${f.key}" data-editable="${f.editable !== false}" data-is-vacancies="${f.isVacancies ? 'true' : 'false'}">
-      <div class="cd-label">${f.label}</div>
-      <div class="cd-value">${valHTML}</div>
+
+  // Only show the vacancies field
+  const vacList = account.data.vacancies || [];
+  const vacHTML = vacList.length
+    ? vacList.map(v => `<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,0.06);">
+        <span style="flex:2;color:var(--text-primary);">${escHTML(v.role)}</span>
+        <span style="flex:1;color:#22d3ee;font-weight:600;">${escHTML(v.count)} vacancies</span>
+      </div>`).join('')
+    : '<p style="color:var(--text-muted);">No vacancies added yet.</p>';
+
+  content.innerHTML = `
+    <div class="cd-field" data-key="vacancies" data-editable="true" data-is-vacancies="true">
+      <div class="cd-label" style="font-size:1rem;font-weight:700;margin-bottom:12px;">📋 Job Vacancies</div>
+      <div class="cd-value">${vacHTML}</div>
     </div>`;
-  }).join('');
 
   document.getElementById('cd-edit-btn').style.display = '';
   document.getElementById('cd-save-btn').style.display = 'none';
