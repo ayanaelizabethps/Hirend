@@ -129,10 +129,7 @@ body::before {
   font-family: 'Outfit', sans-serif;
   font-size: 2.2rem;
   font-weight: 900;
-  background: var(--gradient-text);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  text-decoration: none;
   letter-spacing: -1px;
   display: flex;
   align-items: center;

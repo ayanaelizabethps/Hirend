@@ -214,14 +214,14 @@ function doCompanyLogin(e) {
    ══════════════════════════════════════════════════════ */
 const DASHBOARD_FIELDS = [
   { key: 'companyName', label: 'Company Name', editable: false },
-  { key: 'industry', label: 'Industry' },
-  { key: 'companyEmail', label: 'Email' },
-  { key: 'phone', label: 'Phone Number' },
-  { key: 'location', label: 'Location' },
-  { key: 'salaryOffer', label: 'Salary Offered' },
+  { key: 'industry', label: 'Industry', editable: false },
+  { key: 'companyEmail', label: 'Email', editable: false },
+  { key: 'phone', label: 'Phone Number', editable: false },
+  { key: 'location', label: 'Location', editable: false },
+  { key: 'salaryOffer', label: 'Salary Offered', editable: false },
   { key: 'roleTypes', label: 'Job Types', editable: false },
   { key: 'vacancies', label: 'Job Vacancies', isVacancies: true },
-  { key: 'description', label: 'Description', long: true },
+  { key: 'description', label: 'Description', long: true, editable: false },
 ];
 
 function addVacancyRow() {
